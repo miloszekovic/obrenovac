@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obrenovac Info — Lokalne vesti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top bar — skroluje se sa stranicom -->
+  <div class="top-bar">
+    <div class="top-bar-accent"></div>
+    <div class="top-bar-inner">
+      <span class="top-date" id="current-date">17. mart 2026.</span>
+      <span class="top-weather">Obrenovac 12°C, oblačno</span>
+      <span class="top-tagline">Lokalne vesti koje rade za vas</span>
+    </div>
+  </div>
+
+  <!-- Header — samo beli heder je sticky, uži kad skrolujemo -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-main">Obrenovac</span>
+        <span class="logo-sub">Info</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Meni">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+      <nav class="main-nav" id="main-nav">
+        <div class="mobile-nav-header">
+          <a href="#" class="logo logo--panel">
+            <span class="logo-main">Obrenovac</span>
+            <span class="logo-sub">Info</span>
+          </a>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item has-dropdown">
+            <a href="#vesti">Vesti<span class="nav-arrow" aria-hidden="true"></span></a>
+            <ul class="dropdown">
+              <li><a href="#vesti">Sve vesti</a></li>
+              <li><a href="#lokalno">Lokalno</a></li>
+              <li><a href="#srbija">Srbija</a></li>
+            </ul>
+          </li>
+          <li class="nav-item has-dropdown">
+            <a href="#politika">Politika<span class="nav-arrow" aria-hidden="true"></span></a>
+            <ul class="dropdown">
+              <li><a href="#politika">Lokalna politika</a></li>
+              <li><a href="#politika">Državna</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#drustvo">Društvo</a></li>
+          <li class="nav-item"><a href="#sport">Sport</a></li>
+          <li class="nav-item"><a href="#kultura">Kultura</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="#servis">Servis<span class="nav-arrow" aria-hidden="true"></span></a>
+            <ul class="dropdown">
+              <li><a href="#vreme">Vreme</a></li>
+              <li><a href="#oglasi">Oglasi</a></li>
+              <li><a href="#adresar">Adresar</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-wrap">
+  <div class="container">
+    <!-- Hero slider (3 istaknute vesti) — fade + boja po kategoriji -->
+    <section class="hero">
+      <div class="hero-premium hero-slider" id="hero-slider" data-accent="sport">
+        <div class="hero-slider-track" id="hero-slider-track">
+          <article class="hero-slide is-active" data-slide="0" data-accent="sport">
+            <a href="#" class="hero-slide-link">
+              <div class="hero-slide-img">
+                <img src="https://images.unsplash.com/photo-1686687997647-389dd6296cfb?w=920&amp;h=520&amp;fit=crop&amp;q=80" alt="Beograd, Kalemegdan — ljudi" width="920" height="520" loading="eager">
+                <span class="category-tag category-tag--sport">Sport</span>
+              </div>
+            </a>
+            <div class="hero-slide-body">
+              <h1 class="hero-slide-title"><a href="#">FK Obrenovac proslavio 95 godina: Veliki jubilej na stadionu „Poljar“, gostuje predsednik FSS</a></h1>
+              <p class="hero-slide-lead">Klub je sinoć proslavio 95. rođendan prijateljskom utakmicom i svečanom akademijom. Na tribune je došlo preko dve hiljade navijača, a u delegaciji su bili predsednik Fudbalskog saveza Srbije Dragan Džajić, predstavnici opštine i brojni bivši igrači.</p>
+              <p class="hero-slide-text">Gradonačelnik je najavio da će opština u narednoj godini uložiti u obnovu rasvete i travnate površine na stadionu, a klub očekuje i otvaranje obnovljene škole fudbala za omladince. „Ovo je praznik za ceo grad. FK Obrenovac je deo našeg identiteta i naše zajednice“, rekao je na svečanosti. Nakon utakmice održana je i projekcija istorijskih snimaka iz arhive kluba.</p>
+              <div class="hero-slide-meta">
+                <time datetime="2026-03-17T10:00">17. mart 2026., 10:00</time>
+                <span class="hero-slide-read">4 min čitanja</span>
+              </div>
+              <div class="hero-slide-highlights-wrap">
+                <span class="hero-slide-highlights-label">Iz vesti</span>
+                <ul class="hero-slide-highlights">
+                  <li><a href="#">Preko 2.000 navijača na tribunama</a></li>
+                  <li><a href="#">Dragan Džajić i predstavnici FSS u delegaciji</a></li>
+                  <li><a href="#">Obnova rasvete i terena u planu za 2026.</a></li>
+                  <li><a href="#">Otvaranje obnovljene škole fudbala</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="1" data-accent="lokalno">
+            <a href="#" class="hero-slide-link">
+              <div class="hero-slide-img">
+                <img src="https://images.unsplash.com/photo-1564982547455-b9e810ae9223?w=920&amp;h=520&amp;fit=crop&amp;q=80" alt="Novi Sad — grad, ljudi" width="920" height="520" loading="lazy">
+                <span class="category-tag category-tag--lokalno">Lokalno</span>
+              </div>
+            </a>
+            <div class="hero-slide-body">
+              <h1 class="hero-slide-title"><a href="#">Obrenovac: Nova investicija u obrazovanje — otvorena moderna učionica u osnovnoj školi</a></h1>
+              <p class="hero-slide-lead">Gradska uprava i ministarstvo proslavili su završetak projekta obnove. Učenicima na raspolaganju 30 novih računara i interaktivna tabla.</p>
+              <p class="hero-slide-text">Projekat je kofinansiran iz budžeta opštine i sredstava ministarstva prosvete. Direktor škole istakao je da će učionica biti otvorena i za vanškolske aktivnosti u popodnevnim časovima. Do kraja godine planirana je i obnova još dve učionice u zgradi.</p>
+              <div class="hero-slide-meta">
+                <time datetime="2026-03-17T08:00">17. mart 2026., 08:00</time>
+                <span class="hero-slide-read">3 min čitanja</span>
+              </div>
+              <div class="hero-slide-highlights-wrap">
+                <span class="hero-slide-highlights-label">Iz vesti</span>
+                <ul class="hero-slide-highlights">
+                  <li><a href="#">30 novih računara i interaktivna tabla</a></li>
+                  <li><a href="#">Kofinansiranje opštine i ministarstva</a></li>
+                  <li><a href="#">Vanškolskie aktivnosti u popodnevnim časovima</a></li>
+                  <li><a href="#">Obnova još dve učionice do kraja godine</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="2" data-accent="kultura">
+            <a href="#" class="hero-slide-link">
+              <div class="hero-slide-img">
+                <img src="https://images.unsplash.com/photo-1727105538592-3074729d8abc?w=920&amp;h=520&amp;fit=crop&amp;q=80" alt="Beograd — reka, grad" width="920" height="520" loading="lazy">
+                <span class="category-tag category-tag--kultura">Kultura</span>
+              </div>
+            </a>
+            <div class="hero-slide-body">
+              <h1 class="hero-slide-title"><a href="#">Kulturni centar Obrenovac najavio prolećni program: koncerti, pozorište i izložbe do juna</a></h1>
+              <p class="hero-slide-lead">Program obuhvata desetak događaja u gradu. Prvi u nizu — koncert u velikoj sali 22. marta, zatim pozorišna predstava za decu i izložba lokalnih umetnika u aprilu.</p>
+              <p class="hero-slide-text">Rukovodilac centra naveo je da je cilj ove godine privući i mladu publiku radionicama i besplatnim projekcijama filmova u letnjem bioskopu. Saradnja sa školama i vrtićima nastavlja se i tokom prolećnog programa.</p>
+              <div class="hero-slide-meta">
+                <time datetime="2026-03-16T18:00">16. mart 2026., 18:00</time>
+                <span class="hero-slide-read">2 min čitanja</span>
+              </div>
+              <div class="hero-slide-highlights-wrap">
+                <span class="hero-slide-highlights-label">Iz vesti</span>
+                <ul class="hero-slide-highlights">
+                  <li><a href="#">Koncert 22. marta u velikoj sali</a></li>
+                  <li><a href="#">Pozorišna predstava za decu i izložba u aprilu</a></li>
+                  <li><a href="#">Letnji bioskop i radionice za mlade</a></li>
+                  <li><a href="#">Saradnja sa školama i vrtićima</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+        <button type="button" class="hero-slider-zone hero-slider-zone--prev" id="hero-slider-zone-prev" aria-label="Prethodna vest"></button>
+        <button type="button" class="hero-slider-zone hero-slider-zone--next" id="hero-slider-zone-next" aria-label="Sledeća vest"></button>
+        <div class="hero-slider-dots" id="hero-slider-dots" aria-hidden="true"></div>
+      </div>
+      <div class="hero-side">
+        <article class="hero-card">
+          <a href="#">
+            <div class="hero-card-img">
+              <img src="https://images.unsplash.com/photo-1564982547455-b9e810ae9223?w=400&amp;h=225&amp;fit=crop&amp;q=80" alt="Novi Sad — Srbija" width="400" height="225" loading="lazy">
+              <span class="category-tag category-tag--srbija">Srbija</span>
+            </div>
+            <h2>Kolubarski okrug: Sastanak opštinskih načelnika o regionalnoj saradnji</h2>
+            <time>pre 3h</time>
+          </a>
+        </article>
+        <article class="hero-card">
+          <a href="#">
+            <div class="hero-card-img">
+              <img src="https://images.unsplash.com/photo-1686687997647-389dd6296cfb?w=400&amp;h=225&amp;fit=crop&amp;q=80" alt="Beograd — Kalemegdan" width="400" height="225" loading="lazy">
+              <span class="category-tag category-tag--sport">Sport</span>
+            </div>
+            <h2>FK Obrenovac remi sa Mladost Lučani u prijateljskoj utakmici</h2>
+            <time>pre 5h</time>
+          </a>
+        </article>
+        <article class="hero-card">
+          <a href="#">
+            <div class="hero-card-img">
+              <img src="https://images.unsplash.com/photo-1727105538592-3074729d8abc?w=400&amp;h=225&amp;fit=crop&amp;q=80" alt="Beograd — reka i grad" width="400" height="225" loading="lazy">
+              <span class="category-tag category-tag--kultura">Kultura</span>
+            </div>
+            <h2>Kulturni centar Obrenovac najavio prolećni program koncerata</h2>
+            <time>pre 6h</time>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <div class="content-wrap">
+      <main class="main-content">
+        <!-- Najnovije vesti -->
+        <section class="section section-news" id="najnovije">
+          <h2 class="section-title">Najnovije vesti</h2>
+          <div class="article-grid" id="article-grid">
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1652873253342-185881c24b77?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Srbija — selo, planine" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--lokalno">Lokalno</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Komunalno preduzeće Obrenovac kupuje nove vozila za čišćenje</h3>
+                  <p>Nabavka pet novih kamiona planirana za drugi kvartal. Gradonačelnik potvrdio da će se proširiti zona redovnog odvoza.</p>
+                  <time>pre 1h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1727105538592-3074729d8abc?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Beograd — grad" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--politika">Politika</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Skupština opštine usvojila budžet za 2026. godinu</h3>
+                  <p>Većina odobrila izmene u predlogu. Najveći deo sredstava namenjen infrastrukturi i obrazovanju.</p>
+                  <time>pre 2h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1686687997647-389dd6296cfb?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Beograd — ljudi, Kalemegdan" width="600" height="340" loading="lazy">
+                  <span class="category-tag">Društvo</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Dom zdravlja Obrenovac započinje besplatne preglede za starije</h3>
+                  <p>Akcija „Zdravlje za sve“ od ponedeljka. Prijave u ordinaciji ili putem call centra.</p>
+                  <time>pre 3h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1590344018373-ebaf8d2210fb?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Srbija — priroda, polja" width="600" height="340" loading="lazy">
+                  <span class="category-tag">Kolubarski okrug</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Kolubarski okrug: Rekonstrukcija puta Mionica — Ljig u toku</h3>
+                  <p>Radovi na deonici od 12 kilometara trebalo bi da budu završeni do juna. Saobraćaj u jednosmernom režimu.</p>
+                  <time>pre 4h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1564982547455-b9e810ae9223?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Novi Sad — grad" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--sport">Sport</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Omladinska škola fudbala Obrenovac osvojila turnir u Valjevu</h3>
+                  <p>Kadeti pobedili u finalu 2:1. Trener pohvalio igru sredine terena i odbranu.</p>
+                  <time>pre 5h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1718784920427-0ef232a479d4?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Srbija — selo" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--srbija">Srbija</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Vlada objavila plan za podršku malim gradovima u 2026.</h3>
+                  <p>Obrenovac među opštinama koje će dobiti sredstva za projekte održivog razvoja.</p>
+                  <time>pre 6h</time>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="section-footer">
+            <button type="button" class="btn btn-load-more" id="load-more">Učitaj još</button>
+          </div>
+        </section>
+
+        <!-- Lokalno -->
+        <section class="section" id="lokalno">
+          <h2 class="section-title section-title--lokalno">Lokalno</h2>
+          <div class="article-grid article-grid-sm">
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1598717560472-3b85b3d80a1e?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Srbija — zgrade, selo" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--lokalno">Lokalno</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Obrenovački pijac od nedelje sa novim radnim vremenom</h3>
+                  <p>Prodavci će raditi do 15h tokom radnih dana. Gradska uprava objasnila promene potrebama građana.</p>
+                  <time>pre 7h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1727105538592-3074729d8abc?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Beograd — reka, ulica" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--lokalno">Lokalno</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Ulica Knez Mihailova u centru dobija novu rasvetu</h3>
+                  <p>Zamena 45 starih stubova LED sijalicama. Radovi noću, bez zatvaranja saobraćaja.</p>
+                  <time>pre 8h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1686687997647-389dd6296cfb?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Beograd — ljudi" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--lokalno">Lokalno</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Volonterska akcija čišćenja obale Kolubare u subotu</h3>
+                  <p>Poziv građanima i udruženjima da se pridruže. Sastanak u 9h na mostu kod stadiona.</p>
+                  <time>pre 9h</time>
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Srbija -->
+        <section class="section" id="srbija">
+          <h2 class="section-title section-title--srbija">Srbija</h2>
+          <div class="article-grid article-grid-sm">
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1652873253342-185881c24b77?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Srbija — dolina" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--srbija">Srbija</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Beograd: Otvorena nova deonica Bypass-a, olakšan saobraćaj</h3>
+                  <p>Ministar saobaćaja prisustvovao ceremoniji. Očekuje se smanjenje gužve na ulazu u grad.</p>
+                  <time>pre 4h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1564982547455-b9e810ae9223?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Novi Sad" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--srbija">Srbija</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Republička agencija za privredu: Rast malih i srednjih preduzeća u prvom kvartalu</h3>
+                  <p>Statistika pokazuje povećanje broja novih firmi u regionu Šumadije i zapadne Srbije.</p>
+                  <time>pre 5h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1590344018373-ebaf8d2210fb?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Srbija — priroda" width="600" height="340" loading="lazy">
+                  <span class="category-tag category-tag--srbija">Srbija</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Ministarstvo prosvete najavilo dodatna sredstva za školske biblioteke</h3>
+                  <p>Projekat „Čitamo zajedno“ obuhvata 200 osnovnih škola širom zemlje.</p>
+                  <time>pre 6h</time>
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Kolubarski okrug -->
+        <section class="section" id="kolubarski">
+          <h2 class="section-title">Kolubarski okrug</h2>
+          <div class="article-grid article-grid-sm">
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1652873253342-185881c24b77?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Kolubarski okrug — priroda" width="600" height="340" loading="lazy">
+                  <span class="category-tag">Kolubarski okrug</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Valjevo: Sastanak predstavnika opština o zajedničkom turističkom brendu</h3>
+                  <p>Razgovor o promociji Kolubarskog okruga kao destinacije za ekoturizam i planinarenje.</p>
+                  <time>pre 5h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1718784920427-0ef232a479d4?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Kolubarski okrug — region" width="600" height="340" loading="lazy">
+                  <span class="category-tag">Kolubarski okrug</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Ub: Festival „Kolubarski dani“ ove godine u znaku tradicije i rukotvorina</h3>
+                  <p>Organizatori najavili tri dana programa sa izvođačima iz svih opština okruga.</p>
+                  <time>pre 7h</time>
+                </div>
+              </a>
+            </article>
+            <article class="article-card">
+              <a href="#">
+                <div class="article-card-img">
+                  <img src="https://images.unsplash.com/photo-1598717560472-3b85b3d80a1e?w=600&amp;h=340&amp;fit=crop&amp;q=80" alt="Kolubarski okrug" width="600" height="340" loading="lazy">
+                  <span class="category-tag">Kolubarski okrug</span>
+                </div>
+                <div class="article-card-body">
+                  <h3>Lajkovac i Mionica povezani novim autobuskim linijama</h3>
+                  <p>Javno preduzeće iz Valjeva proširilo mrežu. Polasci ujutro i popodne radnim danom.</p>
+                  <time>pre 8h</time>
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- Oglasi -->
+        <section class="section section-oglasi" id="oglasi">
+          <h2 class="section-title">Oglasi</h2>
+          <div class="oglasi-grid">
+            <a href="#" class="oglas-card">
+              <span class="oglas-cat">Nekretnine</span>
+              <span class="oglas-title">Stan za izdavanje, centar Obrenovca, 65 m²</span>
+              <span class="oglas-meta">Danas, 14:23</span>
+            </a>
+            <a href="#" class="oglas-card">
+              <span class="oglas-cat">Vozila</span>
+              <span class="oglas-title">VW Golf 7, 2018. god., odlično očuvan</span>
+              <span class="oglas-meta">Danas, 12:01</span>
+            </a>
+            <a href="#" class="oglas-card">
+              <span class="oglas-cat">Posao</span>
+              <span class="oglas-title">Traži se konobar za sezonski rad u restoranu</span>
+              <span class="oglas-meta">Juče, 18:45</span>
+            </a>
+            <a href="#" class="oglas-card">
+              <span class="oglas-cat">Usluge</span>
+              <span class="oglas-title">Električar — brzi odgovor, Obrenovac i okolina</span>
+              <span class="oglas-meta">Juče, 10:00</span>
+            </a>
+          </div>
+          <p class="oglasi-more"><a href="#">Svi oglasi →</a></p>
+        </section>
+
+        <!-- Adresar -->
+        <section class="section section-adresar" id="adresar">
+          <h2 class="section-title">Adresar</h2>
+          <ul class="adresar-list">
+            <li><strong>Dom zdravlja Obrenovac</strong> — Trg oslobođenja 1, tel. 026/123 456</li>
+            <li><strong>Opština Obrenovac</strong> — Karađorđeva 1, tel. 026/789 012</li>
+            <li><strong>Osnovna škola „Vuk Karadžić”</strong> — Školska 5, tel. 026/345 678</li>
+            <li><strong>KP „Obrenovac”</strong> — Komunalne usluge, Bulevar 12</li>
+            <li><strong>Kulturni centar Obrenovac</strong> — Trg kulture 3, tel. 026/901 234</li>
+          </ul>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="section section-newsletter">
+          <h2 class="section-title">Budite u toku</h2>
+          <p class="newsletter-desc">Prijavite se na naš bilten i primate najvažnije vesti jednom nedeljno.</p>
+          <form class="newsletter-form" id="newsletter-form" action="#" method="post">
+            <input type="email" name="email" placeholder="Vaša email adresa" required aria-label="Email">
+            <button type="submit" class="btn btn-newsletter">Prijavi se</button>
+          </form>
+        </section>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-widget widget-most-read">
+          <h3 class="widget-title">Najčitanije</h3>
+          <ol class="most-read-list">
+            <li><a href="#">Obrenovac: Nova investicija u obrazovanje — otvorena moderna učionica</a></li>
+            <li><a href="#">Skupština opštine usvojila budžet za 2026. godinu</a></li>
+            <li><a href="#">Kolubarski okrug: Rekonstrukcija puta Mionica — Ljig u toku</a></li>
+            <li><a href="#">Dom zdravlja Obrenovac započinje besplatne preglede za starije</a></li>
+            <li><a href="#">FK Obrenovac remi sa Mladost Lučani u prijateljskoj utakmici</a></li>
+            <li><a href="#">Vlada objavila plan za podršku malim gradovima u 2026.</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-widget sidebar-ad">
+          <div class="ad-placeholder">Reklama 300×250</div>
+        </div>
+        <div class="sidebar-widget sidebar-ad">
+          <div class="ad-placeholder">Reklama 300×250</div>
+        </div>
+        <div class="sidebar-widget widget-follow">
+          <h3 class="widget-title">Pratite nas</h3>
+          <p class="follow-desc">Obrenovac Info na društvenim mrežama.</p>
+          <div class="follow-links">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Footer — premium -->
+  <footer class="site-footer">
+    <div class="footer-accent"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo logo-footer">
+          <span class="logo-main">Obrenovac</span>
+          <span class="logo-sub">Info</span>
+        </a>
+        <p class="footer-tagline">Lokalne vesti iz Obrenovca i Kolubarskog okruga. Tačno, brzo, za vas.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Facebook">Facebook</a>
+          <a href="#" class="footer-social-link" aria-label="Twitter">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Kategorije</h4>
+          <ul>
+            <li><a href="#vesti">Vesti</a></li>
+            <li><a href="#lokalno">Lokalno</a></li>
+            <li><a href="#politika">Politika</a></li>
+            <li><a href="#drustvo">Društvo</a></li>
+            <li><a href="#sport">Sport</a></li>
+            <li><a href="#kultura">Kultura</a></li>
+            <li><a href="#servis">Servis</a></li>
+            <li><a href="#kolubarski">Kolubarski okrug</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>O nama</h4>
+          <p>Informativni portal posvećen vestima iz Obrenovca i šire. Radimo za građane koji žele tačne i aktuelne informacije iz svoje zajednice.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <p class="footer-contact"><strong>Obrenovac Info</strong><br>www.obrenovacinfo.rs</p>
+          <p class="footer-contact">redakcija@obrenovacinfo.rs<br>026/000 000</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 Obrenovac Info. Sva prava zadržana.</p>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
